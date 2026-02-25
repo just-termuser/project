@@ -1,0 +1,14 @@
+[tool.ruff]
+# Включаем правила для Django (DJ)
+lint.extend-select = ["DJ"] 
+
+[tool.ruff.lint.per-file-ignores]
+# Игнорируем ошибки "imported but unused" в __init__.py (часто нужно в Django)
+"__init__.py" = ["F401"]
+# В settings.py часто бывают импорты через звездочку * и длинные строки
+"settings.py" = ["F403", "F405", "E501"]
+
+[tool.pyright]
+# Указываем, где лежит venv (если он называется .venv в корне)
+venvPath = "."
+venv = ".venv"
